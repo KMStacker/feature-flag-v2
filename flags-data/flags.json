@@ -1,0 +1,12 @@
+{
+  "feature-flag-1": {
+    "variations": {
+      "true_var": true,
+      "false_var": false
+    },
+    "targeting": [],
+    "defaultRule": {
+      "variation": "true_var"
+    }
+  }
+}

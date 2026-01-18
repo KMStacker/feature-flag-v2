@@ -1,0 +1,17 @@
+listen: 1031
+startWithRetrieverError: false
+
+retriever:
+  kind: http
+  url: http://backend:8080/api/external/flags-config
+  pollInterval: 1s
+
+cors:
+  allowedOrigins:
+    - "*"
+  allowedHeaders:
+    - "*"
+  allowedMethods:
+    - "GET"
+    - "POST"
+    - "OPTIONS"

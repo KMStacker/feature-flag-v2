@@ -1,0 +1,33 @@
+services:
+  go-feature-flag:
+    image: gofeatureflag/go-feature-flag:latest
+    ports:
+      - "1031:1031"
+    volumes:
+      - ./goff-proxy.yaml:/goff/goff-proxy.yaml
+    command: /go-feature-flag --config=/goff/goff-proxy.yaml
+    depends_on:
+      - backend
+
+  backend:
+    build: ./backend
+    ports:
+      - "8080:8080" # "our-own-port:container-port"
+    volumes:
+      - ./flags-data:/app/data
+
+  client-app: # our client-app (frontend) container
+    build: ./client-app # where to find the Dockerfile
+    ports: # which ports we use
+      - "5173:5173" # "our-own-port:container-port", Vite dev server listens on port 5173 inside container
+    environment:
+      - VITE_GOFF_URL=http://localhost:1031
+
+
+
+  flag-management: # our flag-management (frontend) container
+    build: ./flag-management # where to find the Dockerfile
+    ports: # which ports we use
+      - "3000:3000" # "our-own-port:container-port", React dev server listens on port 3000 inside container
+    environment:
+      - VITE_API_URL=http://localhost:8080
